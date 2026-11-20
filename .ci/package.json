@@ -1,0 +1,11 @@
+{
+  "name": "contract-testing-ci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Herramientas del pipeline de contract testing (las mantiene Plataforma): chequeo de contratos con Spectral y oasdiff, mocks en Microcks, cobertura, registro de versiones y can-i-deploy.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@stoplight/spectral-cli": "6.15.0",
+    "yaml": "2.9.1"
+  }
+}

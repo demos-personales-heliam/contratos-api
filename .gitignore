@@ -1,0 +1,5 @@
+node_modules/
+.base/
+.herramientas/
+.registro/
+reporte.md

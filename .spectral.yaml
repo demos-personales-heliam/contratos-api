@@ -1,0 +1,64 @@
+# Contrato mínimo del banco para contratos OpenAPI (lo define Gobierno de APIs una vez).
+# Spectral lo aplica en el pipeline a cada propuesta. Las reglas se leen siempre desde main:
+# un pull request no puede relajar las reglas que lo revisan.
+extends:
+  - spectral:oas
+rules:
+  # Ruido que no aporta en la demo
+  info-contact: off
+  operation-description: off
+  oas3-api-servers: off
+
+  # Identificación de cada operación
+  operation-operationId: error
+  operation-tags: error
+
+  banco-version-semver:
+    description: La versión del contrato debe tener formato MAYOR.MENOR.CORRECCIÓN (por ejemplo 2.1.0).
+    message: "info.version '{{value}}' no cumple el formato MAYOR.MENOR.CORRECCIÓN"
+    severity: error
+    given: $.info.version
+    then:
+      function: pattern
+      functionOptions:
+        match: "^\\d+\\.\\d+\\.\\d+$"
+
+  banco-ejemplos-en-cada-respuesta:
+    description: >-
+      Cada respuesta, incluidos los errores, trae al menos un ejemplo. El QE del provider los escribe y
+      Microcks arma el mock de la versión con ellos.
+    message: "Esta respuesta no tiene ejemplos: el mock no podrá devolver este caso"
+    severity: error
+    given: "$.paths[*][*].responses[*].content['application/json']"
+    then:
+      field: examples
+      function: truthy
+
+  banco-campos-con-descripcion:
+    description: Cada campo explica qué significa y en qué unidad viene.
+    message: "Falta la descripción del campo (qué significa y en qué unidad)"
+    severity: error
+    given: "$.components.schemas[*].properties[*]"
+    then:
+      field: description
+      function: truthy
+
+  banco-fechas-con-formato:
+    description: Las fechas declaran su formato (date o date-time).
+    message: "Este campo es una fecha y no declara format (date o date-time)"
+    severity: error
+    given: "$.components.schemas[*].properties[?(@property.match(/(En|^fecha.*)$/))]"
+    then:
+      field: format
+      function: truthy
+
+  banco-rutas-en-minusculas:
+    description: Las rutas usan minúsculas y guiones.
+    message: "La ruta '{{property}}' debe usar solo minúsculas, números y guiones"
+    severity: error
+    given: $.paths
+    then:
+      field: "@key"
+      function: pattern
+      functionOptions:
+        match: "^(\\/[a-z0-9{}-]+)+$"
