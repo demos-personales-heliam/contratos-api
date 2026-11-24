@@ -1,0 +1,242 @@
+openapi: 3.0.3
+info:
+  title: Pagos API
+  version: 2.1.0
+  description: >-
+    API de pagos del banco (demo de contract testing).
+    Cambio respecto de 2.0.0: campo opcional canal en Pago y CrearPago. No rompe a quienes usan 2.0.0.
+    Cada respuesta trae ejemplos: Microcks arma con ellos el mock de esta versión.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: pagos
+    description: Pagos entre cuentas
+paths:
+  /pagos:
+    get:
+      tags: [pagos]
+      operationId: listarPagos
+      summary: Lista los pagos en un estado
+      parameters:
+        - name: estado
+          in: query
+          required: true
+          description: Estado de los pagos que se quieren listar.
+          schema:
+            type: string
+            enum: [PENDIENTE, APROBADO, RECHAZADO]
+          examples:
+            aprobados:
+              value: APROBADO
+            sin_resultados:
+              value: RECHAZADO
+      responses:
+        '200':
+          description: Pagos en ese estado. Puede ser una lista vacía.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pago'
+              examples:
+                aprobados:
+                  value:
+                    - id: pag-001
+                      monto: 150000
+                      moneda: CLP
+                      estado: APROBADO
+                      creadoEn: '2026-10-01T12:30:00Z'
+                sin_resultados:
+                  value: []
+    post:
+      tags: [pagos]
+      operationId: crearPago
+      summary: Crea un pago
+      description: >-
+        El pago queda PENDIENTE. Un monto menor o igual a cero se rechaza con 400 y un monto sobre el saldo
+        disponible, con 422.
+      x-microcks-operation:
+        dispatcher: JSON_BODY
+        dispatcherRules: |-
+          {
+            "exp": "/monto",
+            "operator": "equals",
+            "cases": {
+              "-10": "monto_invalido",
+              "9999999": "fondos_insuficientes",
+              "default": "pago_nuevo"
+            }
+          }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearPago'
+            examples:
+              pago_nuevo:
+                value:
+                  monto: 50000
+                  moneda: CLP
+                  cuentaOrigen: '0011223344'
+                  cuentaDestino: '0099887766'
+              monto_invalido:
+                value:
+                  monto: -10
+                  moneda: CLP
+                  cuentaOrigen: '0011223344'
+                  cuentaDestino: '0099887766'
+              fondos_insuficientes:
+                value:
+                  monto: 9999999
+                  moneda: CLP
+                  cuentaOrigen: '0011223344'
+                  cuentaDestino: '0099887766'
+      responses:
+        '201':
+          description: Pago creado, en estado PENDIENTE.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pago'
+              examples:
+                pago_nuevo:
+                  value:
+                    id: pag-100
+                    monto: 50000
+                    moneda: CLP
+                    estado: PENDIENTE
+                    creadoEn: '2026-10-15T10:00:00Z'
+        '400':
+          description: Solicitud inválida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                monto_invalido:
+                  value:
+                    codigo: MONTO_INVALIDO
+                    mensaje: El monto debe ser mayor que cero
+        '422':
+          description: Rechazo de negocio. El saldo de la cuenta de origen no alcanza.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                fondos_insuficientes:
+                  value:
+                    codigo: FONDOS_INSUFICIENTES
+                    mensaje: La cuenta de origen no tiene saldo suficiente
+  /pagos/{id}:
+    get:
+      tags: [pagos]
+      operationId: obtenerPago
+      summary: Obtiene un pago por su identificador
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del pago, por ejemplo pag-001.
+          schema:
+            type: string
+          examples:
+            pago_aprobado:
+              value: pag-001
+            pago_inexistente:
+              value: pag-999
+      responses:
+        '200':
+          description: Pago encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pago'
+              examples:
+                pago_aprobado:
+                  value:
+                    id: pag-001
+                    monto: 150000
+                    moneda: CLP
+                    estado: APROBADO
+                    creadoEn: '2026-10-01T12:30:00Z'
+                    canal: WEB
+        '404':
+          description: No existe un pago con ese identificador.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                pago_inexistente:
+                  value:
+                    codigo: PAGO_NO_ENCONTRADO
+                    mensaje: No existe un pago con id pag-999
+components:
+  schemas:
+    Pago:
+      type: object
+      description: Un pago entre dos cuentas.
+      required: [id, monto, moneda, estado, creadoEn]
+      properties:
+        id:
+          type: string
+          description: Identificador del pago.
+        monto:
+          type: number
+          description: Monto del pago en la moneda indicada. Número, no texto. Siempre mayor que cero.
+          exclusiveMinimum: true
+          minimum: 0
+        moneda:
+          type: string
+          description: Código ISO 4217 de la moneda.
+          enum: [CLP, USD]
+        estado:
+          type: string
+          description: Estado del pago. Todo pago nuevo parte PENDIENTE.
+          enum: [PENDIENTE, APROBADO, RECHAZADO]
+        creadoEn:
+          type: string
+          format: date-time
+          description: Fecha y hora de creación, en UTC y formato ISO 8601.
+        canal:
+          type: string
+          description: Canal por el que se originó el pago. Opcional; puede no venir en pagos antiguos.
+          enum: [WEB, APP, SUCURSAL]
+    CrearPago:
+      type: object
+      description: Datos para crear un pago.
+      required: [monto, moneda, cuentaOrigen, cuentaDestino]
+      properties:
+        monto:
+          type: number
+          description: Monto a pagar. Debe ser mayor que cero.
+        moneda:
+          type: string
+          description: Código ISO 4217 de la moneda.
+          enum: [CLP, USD]
+        cuentaOrigen:
+          type: string
+          description: Número de la cuenta que paga (10 dígitos).
+          pattern: '^\d{10}$'
+        cuentaDestino:
+          type: string
+          description: Número de la cuenta que recibe (10 dígitos).
+          pattern: '^\d{10}$'
+        canal:
+          type: string
+          description: Canal por el que se origina el pago. Opcional.
+          enum: [WEB, APP, SUCURSAL]
+    Error:
+      type: object
+      description: Error con un código estable y un mensaje legible.
+      required: [codigo, mensaje]
+      properties:
+        codigo:
+          type: string
+          description: Código del error, por ejemplo PAGO_NO_ENCONTRADO o FONDOS_INSUFICIENTES.
+        mensaje:
+          type: string
+          description: Descripción del error para mostrar o registrar.
