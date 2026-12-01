@@ -38,5 +38,7 @@ _Sin registros._
 
 ## Últimos controles antes de desplegar
 
-_Sin registros._
+|  | Componente | Build | Ambiente | Resultado | Fecha | Ejecución |
+| --- | --- | --- | --- | --- | --- | --- |
+| ✅ | pagos-api | 3067a0e | qa | puede | 2026-12-01T21:21:22Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979) |
 
