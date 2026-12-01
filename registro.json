@@ -36,7 +36,44 @@
       "fecha": "2026-12-01T20:52:19Z"
     }
   ],
-  "verificaciones": [],
+  "verificaciones": [
+    {
+      "componente": "pagos-api",
+      "rol": "provider",
+      "api": "pagos-api",
+      "build": "3067a0e",
+      "versionContrato": "2.0.0",
+      "resultado": "ok",
+      "detalle": {
+        "pasos": [
+          {
+            "nombre": "Header de versión",
+            "estado": "success"
+          },
+          {
+            "nombre": "Verificación del provider",
+            "estado": "success"
+          },
+          {
+            "nombre": "Cobertura del contrato",
+            "estado": "success"
+          }
+        ],
+        "cobertura": {
+          "porcentaje": 100,
+          "faltantes": []
+        },
+        "cumplimientoMicrocks": "no ejecutada"
+      },
+      "repo": "demos-personales-heliam/pagos-api",
+      "commit": "3067a0e4735bb3c2a10d84743b3c66680e7e7842",
+      "enlace": "https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979",
+      "actor": "heliam2",
+      "rama": "main",
+      "evento": "push",
+      "fecha": "2026-12-01T21:20:57Z"
+    }
+  ],
   "usos": [],
   "integraciones": [],
   "despliegues": {},

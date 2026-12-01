@@ -28,7 +28,9 @@ _Sin registros._
 
 ## Últimas verificaciones
 
-_Sin registros._
+|  | Componente | Papel | Build | Contrato | Motivo | Fecha | Ejecución |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ✅ | pagos-api | provider | 3067a0e | pagos-api 2.0.0 |  | 2026-12-01T21:20:57Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979) |
 
 ## Últimas pruebas de integración
 
