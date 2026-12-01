@@ -417,6 +417,42 @@
       "rama": "main",
       "evento": "push",
       "fecha": "2026-12-01T21:45:28Z"
+    },
+    {
+      "componente": "portal-pagos",
+      "build": "7805c7f",
+      "ambiente": "produccion",
+      "versionContrato": "2.0.0",
+      "resultado": "no puede",
+      "chequeos": [
+        {
+          "ok": true,
+          "que": "Verificación del build 7805c7f",
+          "detalle": "pasó contra pagos-api 2.0.0"
+        },
+        {
+          "ok": true,
+          "que": "Promoción desde QA",
+          "detalle": "el build 7805c7f está en QA"
+        },
+        {
+          "ok": true,
+          "que": "Prueba de integración en QA",
+          "detalle": "pasó con pagos-api 3067a0e"
+        },
+        {
+          "ok": false,
+          "que": "Provider pagos-api en produccion",
+          "detalle": "no hay ningún pagos-api desplegado en produccion"
+        }
+      ],
+      "repo": "demos-personales-heliam/portal-pagos",
+      "commit": "7805c7ff23a6c8c36c500f4f3f1e1b20eb873923",
+      "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704",
+      "actor": "heliam2",
+      "rama": "main",
+      "evento": "push",
+      "fecha": "2026-12-01T21:51:01Z"
     }
   ]
 }

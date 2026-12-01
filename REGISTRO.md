@@ -54,6 +54,7 @@ _Sin registros._
 
 |  | Componente | Build | Ambiente | Resultado | Fecha | Ejecución |
 | --- | --- | --- | --- | --- | --- | --- |
+| ❌ | portal-pagos | 7805c7f | produccion | no puede | 2026-12-01T21:51:01Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704) |
 | ✅ | portal-pagos | 7805c7f | qa | puede | 2026-12-01T21:45:28Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704) |
 | ✅ | portal-pagos | febb217 | qa | puede | 2026-12-01T21:36:04Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46750439190) |
 | ✅ | conciliacion-api | d73f2a8 | qa | puede | 2026-12-01T21:28:01Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46748829294) |
