@@ -18,7 +18,9 @@ _Sin registros._
 
 ## Mocks publicados
 
-_Sin registros._
+| Contrato | Herramienta | Operaciones | Fecha |
+| --- | --- | --- | --- |
+| pagos-api 2.0.0 | Microcks | GET /pagos, POST /pagos, GET /pagos/{id} | 2026-12-01T20:52:19Z |
 
 ## Qué usa cada consumer
 
