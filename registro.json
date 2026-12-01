@@ -328,11 +328,11 @@
         "versionContrato": "2.0.0",
         "commit": "7805c7ff23a6c8c36c500f4f3f1e1b20eb873923",
         "repo": "demos-personales-heliam/portal-pagos",
-        "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704",
+        "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46753915067",
         "actor": "heliam2",
         "rama": "main",
-        "evento": "push",
-        "fecha": "2026-12-01T21:45:30Z"
+        "evento": "workflow_dispatch",
+        "fecha": "2026-12-01T21:54:56Z"
       }
     }
   },
