@@ -26,7 +26,9 @@ _Sin registros._
 
 ## Qué usa cada consumer
 
-_Sin registros._
+| Consumer | Build | Contrato | Operaciones | Fecha |
+| --- | --- | --- | --- | --- |
+| conciliacion-api | d73f2a8 | pagos-api 2.0.0 | obtenerPago, listarPagos | 2026-12-01T21:27:29Z |
 
 ## Últimas verificaciones
 
