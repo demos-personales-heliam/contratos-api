@@ -4,7 +4,9 @@ Lo escriben los pipelines (no se edita a mano). Lo lee el control antes de despl
 
 ## Qué hay en QA
 
-_Sin registros._
+| Componente | Papel | Build | Contrato | Fecha | Ejecución |
+| --- | --- | --- | --- | --- | --- |
+| pagos-api | provider | 3067a0e | implementa pagos-api 2.0.0 | 2026-12-01T21:21:24Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979) |
 
 ## Qué hay en Producción
 

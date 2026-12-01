@@ -76,7 +76,23 @@
   ],
   "usos": [],
   "integraciones": [],
-  "despliegues": {},
+  "despliegues": {
+    "qa": {
+      "pagos-api": {
+        "rol": "provider",
+        "api": "pagos-api",
+        "build": "3067a0e",
+        "versionContrato": "2.0.0",
+        "commit": "3067a0e4735bb3c2a10d84743b3c66680e7e7842",
+        "repo": "demos-personales-heliam/pagos-api",
+        "enlace": "https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979",
+        "actor": "heliam2",
+        "rama": "main",
+        "evento": "push",
+        "fecha": "2026-12-01T21:21:24Z"
+      }
+    }
+  },
   "controles": [
     {
       "componente": "pagos-api",
