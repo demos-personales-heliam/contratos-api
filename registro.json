@@ -1,5 +1,22 @@
 {
-  "contratos": [],
+  "contratos": [
+    {
+      "api": "pagos-api",
+      "version": "2.0.0",
+      "base": null,
+      "tipoSalto": "inicial",
+      "aprobadoPor": "heliam2",
+      "pr": null,
+      "etiqueta": "pagos-api-v2.0.0",
+      "repo": "demos-personales-heliam/contratos-api",
+      "commit": "d6f8dd344054df044811cb682f5bbc5469c4d2f7",
+      "enlace": "https://github.com/demos-personales-heliam/contratos-api/actions/runs/46742464564",
+      "actor": "heliam2",
+      "rama": "main",
+      "evento": "push",
+      "fecha": "2026-12-01T20:52:17Z"
+    }
+  ],
   "mocks": [],
   "verificaciones": [],
   "usos": [],

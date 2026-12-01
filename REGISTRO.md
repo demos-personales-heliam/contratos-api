@@ -12,7 +12,9 @@ _Sin registros._
 
 ## Contratos aprobados
 
-_Sin registros._
+| Contrato | Salto | Etiqueta | Aprobó | Fecha |
+| --- | --- | --- | --- | --- |
+| pagos-api 2.0.0 | inicial | pagos-api-v2.0.0 | heliam2 | 2026-12-01T20:52:17Z |
 
 ## Mocks publicados
 
