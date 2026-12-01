@@ -40,7 +40,9 @@ _Sin registros._
 
 ## Últimas pruebas de integración
 
-_Sin registros._
+|  | Componente | Build | Con | Ambiente | Fecha | Ejecución |
+| --- | --- | --- | --- | --- | --- | --- |
+| ✅ | conciliacion-api | d73f2a8 | pagos-api 3067a0e | qa | 2026-12-01T21:28:45Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46748829294) |
 
 ## Últimos controles antes de desplegar
 
