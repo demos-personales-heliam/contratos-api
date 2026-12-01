@@ -30,6 +30,7 @@ _Sin registros._
 | Consumer | Build | Contrato | Operaciones | Fecha |
 | --- | --- | --- | --- | --- |
 | conciliacion-api | d73f2a8 | pagos-api 2.0.0 | obtenerPago, listarPagos | 2026-12-01T21:27:29Z |
+| portal-pagos | febb217 | pagos-api 2.0.0 | obtenerPago, listarPagos, crearPago | 2026-12-01T21:35:45Z |
 
 ## Últimas verificaciones
 
