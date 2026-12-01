@@ -47,6 +47,7 @@ _Sin registros._
 
 |  | Componente | Build | Con | Ambiente | Fecha | Ejecución |
 | --- | --- | --- | --- | --- | --- | --- |
+| ✅ | portal-pagos | 7805c7f | pagos-api 3067a0e | qa | 2026-12-01T21:50:41Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704) |
 | ✅ | conciliacion-api | d73f2a8 | pagos-api 3067a0e | qa | 2026-12-01T21:28:45Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46748829294) |
 
 ## Últimos controles antes de desplegar
