@@ -38,6 +38,7 @@ _Sin registros._
 
 |  | Componente | Papel | Build | Contrato | Motivo | Fecha | Ejecución |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| ✅ | portal-pagos | consumer | 7805c7f | pagos-api 2.0.0 |  | 2026-12-01T21:54:36Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46753915067) |
 | ✅ | portal-pagos | consumer | 7805c7f | pagos-api 2.0.0 |  | 2026-12-01T21:45:09Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704) |
 | ✅ | portal-pagos | consumer | febb217 | pagos-api 2.0.0 |  | 2026-12-01T21:35:43Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46750439190) |
 | ✅ | conciliacion-api | consumer | d73f2a8 | pagos-api 2.0.0 |  | 2026-12-01T21:27:27Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46748829294) |
