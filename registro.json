@@ -595,15 +595,15 @@
       "portal-pagos": {
         "rol": "consumer",
         "api": "pagos-api",
-        "build": "7805c7f",
+        "build": "81c560a",
         "versionContrato": "2.0.0",
-        "commit": "7805c7ff23a6c8c36c500f4f3f1e1b20eb873923",
+        "commit": "81c560a417da32e7ef50b8e709edfc6d2a2d742e",
         "repo": "demos-personales-heliam/portal-pagos",
-        "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46753915067",
+        "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46804638922",
         "actor": "heliam2",
         "rama": "main",
-        "evento": "workflow_dispatch",
-        "fecha": "2026-12-01T21:54:56Z"
+        "evento": "workflow_run",
+        "fecha": "2026-12-02T03:43:47Z"
       }
     }
   },
