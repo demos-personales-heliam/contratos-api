@@ -34,6 +34,7 @@ _Sin registros._
 | portal-pagos | febb217 | pagos-api 2.0.0 | obtenerPago, listarPagos, crearPago | 2026-12-01T21:35:45Z |
 | portal-pagos | 7805c7f | pagos-api 2.0.0 | obtenerPago, listarPagos, crearPago | 2026-12-01T21:54:38Z |
 | conciliacion-api | c6eec3c | pagos-api 2.0.0 | obtenerPago, listarPagos | 2026-12-02T03:42:56Z |
+| portal-pagos | 81c560a | pagos-api 2.0.0 | obtenerPago, listarPagos, crearPago | 2026-12-02T03:43:10Z |
 
 ## Últimas verificaciones
 
