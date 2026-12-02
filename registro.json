@@ -799,6 +799,32 @@
       "rama": "main",
       "evento": "workflow_run",
       "fecha": "2026-12-02T03:43:45Z"
+    },
+    {
+      "componente": "conciliacion-api",
+      "build": "c6eec3c",
+      "ambiente": "qa",
+      "versionContrato": "2.0.0",
+      "resultado": "puede",
+      "chequeos": [
+        {
+          "ok": true,
+          "que": "Verificación del build c6eec3c",
+          "detalle": "pasó contra pagos-api 2.0.0"
+        },
+        {
+          "ok": true,
+          "que": "Provider pagos-api en qa",
+          "detalle": "build 3067a0e implementa 2.0.0; conciliacion-api probó contra 2.0.0: compatible"
+        }
+      ],
+      "repo": "demos-personales-heliam/conciliacion-api",
+      "commit": "c6eec3c85d4c9c93a9392304361b2e2b3b32560d",
+      "enlace": "https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46804606997",
+      "actor": "heliam2",
+      "rama": "main",
+      "evento": "workflow_run",
+      "fecha": "2026-12-02T03:43:50Z"
     }
   ]
 }
