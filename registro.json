@@ -887,15 +887,15 @@
       "conciliacion-api": {
         "rol": "consumer",
         "api": "pagos-api",
-        "build": "c6eec3c",
+        "build": "5709432",
         "versionContrato": "2.0.0",
-        "commit": "c6eec3c85d4c9c93a9392304361b2e2b3b32560d",
+        "commit": "5709432d02b37e11b381e0accaa96a4e9eb61b1d",
         "repo": "demos-personales-heliam/conciliacion-api",
-        "enlace": "https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46804606997",
+        "enlace": "https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46809267169",
         "actor": "heliam2",
         "rama": "main",
         "evento": "workflow_run",
-        "fecha": "2026-12-02T03:43:52Z"
+        "fecha": "2026-12-02T04:22:12Z"
       },
       "portal-pagos": {
         "rol": "consumer",
