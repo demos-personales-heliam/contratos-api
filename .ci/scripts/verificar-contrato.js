@@ -82,7 +82,7 @@ async function verificar(archivoPropuesta, { base, reglas, solo }) {
   seccion('oasdiff');
   let cambios = [];
   let rompe = [];
-  if (vigente) {
+  if (vigente && solo !== 'spectral') {
     paso('Automático', 'oasdiff', `Compara ${api} ${vigente} (vigente) con ${version || versionArchivo} (propuesta)`);
     cambios = await diferencias(contrato.rutaAprobado(api, vigente, base), archivo);
     rompe = cambios.filter((c) => c.level === 3);
