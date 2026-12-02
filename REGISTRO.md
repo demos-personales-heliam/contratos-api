@@ -8,7 +8,7 @@ Lo escriben los pipelines (no se edita a mano). Lo lee el control antes de despl
 | --- | --- | --- | --- | --- | --- |
 | pagos-api | provider | 0b1958c | implementa pagos-api 2.0.0 | 2026-12-02T03:45:28Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46804811757) |
 | conciliacion-api | consumer | c6eec3c | probó contra pagos-api 2.0.0 | 2026-12-02T03:43:52Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46804606997) |
-| portal-pagos | consumer | 81c560a | probó contra pagos-api 2.0.0 | 2026-12-02T03:43:47Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46804638922) |
+| portal-pagos | consumer | 3a8fde3 | probó contra pagos-api 2.0.0 | 2026-12-02T04:21:46Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46809242120) |
 
 ## Qué hay en Producción
 
