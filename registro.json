@@ -1135,6 +1135,32 @@
       "rama": "main",
       "evento": "workflow_run",
       "fecha": "2026-12-02T03:45:26Z"
+    },
+    {
+      "componente": "portal-pagos",
+      "build": "3a8fde3",
+      "ambiente": "qa",
+      "versionContrato": "2.0.0",
+      "resultado": "puede",
+      "chequeos": [
+        {
+          "ok": true,
+          "que": "Verificación del build 3a8fde3",
+          "detalle": "pasó contra pagos-api 2.0.0"
+        },
+        {
+          "ok": true,
+          "que": "Provider pagos-api en qa",
+          "detalle": "build 0b1958c implementa 2.0.0; portal-pagos probó contra 2.0.0: compatible"
+        }
+      ],
+      "repo": "demos-personales-heliam/portal-pagos",
+      "commit": "3a8fde3598715c7c666798f293d69e4c304c243f",
+      "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46809242120",
+      "actor": "heliam2",
+      "rama": "main",
+      "evento": "workflow_run",
+      "fecha": "2026-12-02T04:21:44Z"
     }
   ]
 }
