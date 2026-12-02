@@ -229,6 +229,32 @@
       "rama": "1/merge",
       "evento": "pull_request",
       "fecha": "2026-12-02T02:11:37Z"
+    },
+    {
+      "componente": "portal-pagos",
+      "rol": "consumer",
+      "api": "pagos-api",
+      "build": "5126591",
+      "versionContrato": "2.0.0",
+      "resultado": "falla",
+      "detalle": {
+        "pasos": [
+          {
+            "nombre": "Prueba de contrato del consumer",
+            "estado": "failure"
+          }
+        ],
+        "motivos": [
+          "Prueba de contrato del consumer: falló"
+        ]
+      },
+      "repo": "demos-personales-heliam/portal-pagos",
+      "commit": "5126591d14c88991818a0405f209a5c8090f8de1",
+      "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46793369308",
+      "actor": "heliam2",
+      "rama": "1/merge",
+      "evento": "pull_request",
+      "fecha": "2026-12-02T02:14:20Z"
     }
   ],
   "usos": [
