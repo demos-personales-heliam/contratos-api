@@ -672,15 +672,15 @@
       "pagos-api": {
         "rol": "provider",
         "api": "pagos-api",
-        "build": "3067a0e",
+        "build": "0b1958c",
         "versionContrato": "2.0.0",
-        "commit": "3067a0e4735bb3c2a10d84743b3c66680e7e7842",
+        "commit": "0b1958cca6aa4de20fe4f982d49b4e9d4bb05c32",
         "repo": "demos-personales-heliam/pagos-api",
-        "enlace": "https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979",
+        "enlace": "https://github.com/demos-personales-heliam/pagos-api/actions/runs/46804811757",
         "actor": "heliam2",
         "rama": "main",
-        "evento": "push",
-        "fecha": "2026-12-01T21:21:24Z"
+        "evento": "workflow_run",
+        "fecha": "2026-12-02T03:45:28Z"
       },
       "conciliacion-api": {
         "rol": "consumer",
