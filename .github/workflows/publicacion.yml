@@ -1,0 +1,65 @@
+# ===========================================================================
+# PUBLICACIÓN DEL CONTRATO · al hacer merge a main
+#
+# Lo que entró a main ya pasó el chequeo y la aprobación de Gobierno (chequeo.yml). Aquí se publica:
+#
+#   1 · etiqueta pagos-api-v<versión>  →  mock de esa versión en Microcks  →  registro de versiones
+#
+# Publica toda versión que todavía no tenga etiqueta. Si no hay ninguna nueva, no hace nada.
+# ===========================================================================
+name: Publicación del contrato
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    name: "1 · etiqueta, mock (Microcks) y registro"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: publicar-contratos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Microcks baja su imagen mientras corren los pasos siguientes. En el banco sería el Microcks compartido.
+      - name: Microcks
+        run: |
+          docker run -d --name microcks -p 8585:8080 --add-host=host.docker.internal:host-gateway \
+            quay.io/microcks/microcks-uber:1.13.0
+
+      - name: Revisa el secreto REGISTRO_TOKEN
+        env:
+          TOKEN: ${{ secrets.REGISTRO_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "::error::Falta el secreto REGISTRO_TOKEN (token con permiso de escritura en contratos-api). Ver README."; exit 1; }
+
+      - name: Registro de versiones (rama registro)
+        uses: actions/checkout@v4
+        with:
+          ref: registro
+          token: ${{ secrets.REGISTRO_TOKEN }}
+          path: .registro
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci --prefix .ci --no-audit --no-fund
+
+      - name: Etiqueta la versión, publica su mock (Microcks) y la registra
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .ci/scripts/publicar-contrato.js --contratos .
+
+      - name: Log de Microcks
+        if: failure()
+        run: docker logs microcks 2>&1 | tail -60

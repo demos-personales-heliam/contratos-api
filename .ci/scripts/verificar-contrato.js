@@ -5,8 +5,9 @@
 //   3. Regla de versionado: toda propuesta sube la versión, y sube la mayor si el cambio rompe.
 //      Una versión ya aprobada no se modifica: los cambios van en una versión nueva.
 // Escribe un reporte en Markdown para el comentario del pull request y el resumen del job.
+// Con --solo spectral|oasdiff|versionado muestra y decide un solo chequeo: así cada gate del pipeline es un job.
 //
-// Uso: node scripts/verificar-contrato.js --base <copia de main> [--reporte reporte.md] apis/<api>/<versión>.yaml ...
+// Uso: node scripts/verificar-contrato.js --base <copia de main> [--reporte reporte.md] [--solo <chequeo>] apis/<api>/<versión>.yaml ...
 const fs = require('fs');
 const path = require('path');
 const contrato = require('./lib/contrato');
@@ -40,7 +41,7 @@ async function diferencias(base, revision) {
   return lista.filter((c) => c.id !== 'api-major-version-not-bumped');
 }
 
-async function verificar(archivoPropuesta, { base, reglas }) {
+async function verificar(archivoPropuesta, { base, reglas, solo }) {
   const archivo = path.resolve(archivoPropuesta);
   if (!fs.existsSync(archivo)) throw new Error(`No existe el archivo ${archivoPropuesta}`);
   const { api, versionArchivo } = contrato.apiDesdeArchivo(archivo);
@@ -50,19 +51,26 @@ async function verificar(archivoPropuesta, { base, reglas }) {
   const anteriores = contrato.versionesAprobadas(api, base).filter((v) => v !== versionArchivo);
   const vigente = anteriores.length ? anteriores[anteriores.length - 1] : null;
 
-  titulo(`Chequeo automático · ${api} ${version || versionArchivo}`);
+  titulo(`Chequeo automático · ${api} ${version || versionArchivo}${solo ? ` · ${solo}` : ''}`);
+  // Con --solo, los otros chequeos se calculan igual (la regla de versionado necesita a oasdiff) pero no se muestran
+  const log = console.log;
+  const seccion = (s) => { console.log = !solo || solo === s ? log : () => {}; };
 
   // 0. Una versión aprobada no se modifica
+  seccion('versionado');
+  let modificaAprobada = false;
   const yaAprobada = contrato.estaAprobada(api, versionArchivo, base);
   if (yaAprobada) {
     const igual = fs.readFileSync(contrato.rutaAprobado(api, versionArchivo, base), 'utf8') === fs.readFileSync(archivo, 'utf8');
     if (!igual) {
+      modificaAprobada = true;
       motivos.push(`${api} ${versionArchivo} ya está aprobada y no se puede modificar: los cambios van en una versión nueva`);
       falla(motivos[motivos.length - 1]);
     }
   }
 
   // 1. Lint
+  seccion('spectral');
   paso('Automático', 'Spectral', 'Lint con las reglas de estilo del banco (.spectral.yaml)');
   const l = await lint(archivo, reglas);
   if (l.errores.length === 0) ok(`Sin errores de estilo (${l.advertencias.length} advertencias)`);
@@ -71,6 +79,7 @@ async function verificar(archivoPropuesta, { base, reglas }) {
   if (l.errores.length) motivos.push(`${l.errores.length} error(es) de lint`);
 
   // 2. oasdiff
+  seccion('oasdiff');
   let cambios = [];
   let rompe = [];
   if (vigente) {
@@ -89,6 +98,7 @@ async function verificar(archivoPropuesta, { base, reglas }) {
   }
 
   // 3. Versionado
+  seccion('versionado');
   paso('Automático', 'Regla de versionado', 'La versión debe subir, y subir la mayor si el cambio rompe');
   let salto = null;
   let textoVersion = '';
@@ -122,11 +132,46 @@ async function verificar(archivoPropuesta, { base, reglas }) {
     ok(textoVersion);
   }
 
+  console.log = log;
   const aprobable = motivos.length === 0;
+  const gates = {
+    spectral: l.errores.length === 0,
+    // Romper no es un error en sí: lo es romper sin subir la versión mayor
+    oasdiff: rompe.length === 0 || salto === 'mayor',
+    versionado: versionOk && !modificaAprobada,
+  };
   console.log('');
+  if (solo) {
+    (gates[solo] ? ok : falla)(color.negrita(gates[solo] ? `${solo}: pasa` : `${solo}: no pasa`));
+    return { api, version: version || versionArchivo, vigente, salto, aprobable, motivos, lint: l, cambios, rompe, textoVersion, versionOk, yaAprobada, gates };
+  }
   if (aprobable) ok(color.negrita('Propuesta lista para la revisión de Gobierno de APIs'));
   else falla(color.negrita(`Propuesta rechazada: ${motivos.join('; ')}`));
-  return { api, version: version || versionArchivo, vigente, salto, aprobable, motivos, lint: l, cambios, rompe, textoVersion, versionOk, yaAprobada };
+  return { api, version: version || versionArchivo, vigente, salto, aprobable, motivos, lint: l, cambios, rompe, textoVersion, versionOk, yaAprobada, gates };
+}
+
+/** Resumen de un solo chequeo (--solo), para la página del job. */
+function reporteSolo(resultados, solo) {
+  const nombre = { spectral: 'Contrato mínimo (Spectral)', oasdiff: 'Cambios que rompen (oasdiff)', versionado: 'Regla de versionado' }[solo];
+  const partes = [`## ${nombre}`];
+  if (resultados.length === 0) partes.push('Este pull request no agrega ni cambia contratos en `apis/`.');
+  for (const r of resultados) {
+    partes.push(`### ${r.gates[solo] ? '✅' : '❌'} ${r.api} ${r.version}`);
+    if (solo === 'spectral') {
+      partes.push(r.lint.errores.length
+        ? tablaMd(r.lint.errores.map((e) => [e.code, e.message, e.path.join('.')]), ['Regla', 'Mensaje', 'Dónde'])
+        : `Sin errores${r.lint.advertencias.length ? ` (${r.lint.advertencias.length} advertencias)` : ''}.`);
+    } else if (solo === 'oasdiff') {
+      if (!r.vigente) partes.push('Primera versión: no hay con qué comparar.');
+      else {
+        partes.push(`${r.cambios.length} cambio(s) contra ${r.vigente}; ${r.rompe.length ? `${r.rompe.length} rompen` : 'ninguno rompe'}${r.rompe.length && r.salto === 'mayor' ? ', y la propuesta sube la versión mayor' : ''}.`);
+        if (r.cambios.length) partes.push(tablaMd(r.cambios.map((c) => [ICONO[NIVEL[c.level]], `${c.operation || ''} ${c.path || ''}`.trim(), c.text]), ['Efecto', 'Operación', 'Cambio']));
+      }
+    } else {
+      partes.push(r.textoVersion);
+    }
+  }
+  return partes.join('\n\n');
 }
 
 function reporteMd(resultados) {
@@ -165,9 +210,15 @@ if (require.main === module) {
     if (!args.base) throw new Error('Uso: node scripts/verificar-contrato.js --base <copia de main> [--reporte r.md] apis/<api>/<versión>.yaml ...');
     const base = path.resolve(args.base);
     const reglas = path.resolve(args.reglas || '.spectral.yaml');
+    const solo = typeof args.solo === 'string' ? args.solo : null;
+    if (solo && !['spectral', 'oasdiff', 'versionado'].includes(solo)) throw new Error('--solo debe ser spectral, oasdiff o versionado');
     const resultados = [];
-    for (const archivo of args._) resultados.push(await verificar(archivo, { base, reglas }));
+    for (const archivo of args._) resultados.push(await verificar(archivo, { base, reglas, solo }));
     if (args._.length === 0) info('Este pull request no cambia contratos en apis/');
+    if (solo) {
+      resumen(reporteSolo(resultados, solo));
+      return resultados.every((r) => r.gates[solo]) ? 0 : 1;
+    }
     const texto = reporteMd(resultados);
     if (args.reporte) fs.writeFileSync(path.resolve(args.reporte), texto + '\n', 'utf8');
     resumen(texto);

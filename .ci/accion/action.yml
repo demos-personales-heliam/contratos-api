@@ -1,0 +1,67 @@
+# Herramientas del pipeline de contract testing (las mantiene Plataforma).
+# Cada pipeline de aplicación hace checkout de contratos-api (main) en .contratos y después llama a esta acción:
+#
+#   - uses: ./.contratos/.ci/accion
+#     with:
+#       registro-token: ${{ secrets.REGISTRO_TOKEN }}
+#       karate: "true"
+#
+# Deja listos: el registro de versiones en .registro, Node con las herramientas en .contratos/.ci y, si se pide,
+# karate.jar en .herramientas. En el banco sería una acción del repositorio de Plataforma.
+name: Herramientas del pipeline de contract testing
+description: Registro de versiones, Node con las herramientas de .ci y, opcionalmente, Karate
+
+inputs:
+  registro-token:
+    description: Token con permiso de escritura en contratos-api (secreto REGISTRO_TOKEN)
+    required: true
+  karate:
+    description: '"true" para dejar karate.jar en .herramientas'
+    required: false
+    default: "false"
+  karate-version:
+    description: Versión de Karate
+    required: false
+    default: "1.5.1"
+
+runs:
+  using: composite
+  steps:
+    - name: Revisa el secreto REGISTRO_TOKEN
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.registro-token }}
+      run: |
+        [ -n "$TOKEN" ] || { echo "::error::Falta el secreto REGISTRO_TOKEN (token con permiso de escritura en contratos-api). Ver README."; exit 1; }
+
+    - name: Registro de versiones (contratos-api, rama registro)
+      uses: actions/checkout@v4
+      with:
+        repository: ${{ github.repository_owner }}/contratos-api
+        ref: registro
+        token: ${{ inputs.registro-token }}
+        path: .registro
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Herramientas de .ci (npm)
+      shell: bash
+      run: npm ci --prefix .contratos/.ci --no-audit --no-fund
+
+    - if: inputs.karate == 'true'
+      uses: actions/cache@v4
+      with:
+        path: .herramientas
+        key: herramientas-karate-${{ inputs.karate-version }}
+
+    - name: Karate
+      if: inputs.karate == 'true'
+      shell: bash
+      env:
+        KARATE_VERSION: ${{ inputs.karate-version }}
+      run: |
+        mkdir -p .herramientas
+        [ -f .herramientas/karate.jar ] || curl -fsSL -o .herramientas/karate.jar \
+          "https://github.com/karatelabs/karate/releases/download/v${KARATE_VERSION}/karate-${KARATE_VERSION}.jar"

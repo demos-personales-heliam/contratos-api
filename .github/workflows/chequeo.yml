@@ -1,0 +1,203 @@
+# ===========================================================================
+# PIPELINE DEL CONTRATO · chequeo de cada propuesta (pull request)
+#
+# Cada job es un gate. El orden lo dan los `needs:`, no el orden del archivo.
+#
+#   ETAPA 1 · CHEQUEO AUTOMÁTICO      contrato mínimo · cambios que rompen · versionado
+#   (en paralelo, ~1 min)             no necesitan levantar nada
+#            |
+#            v
+#   PUERTA DEL CONTRATO               junta los tres, deja el reporte en el PR y decide
+#            |
+#            v
+#   ETAPA 2 · GOBIERNO DE APIS        una persona aprueba una versión concreta
+#
+# Al hacer merge, publicacion.yml etiqueta la versión, publica su mock y la registra.
+#
+# Con main protegida y "Puerta del contrato" + "2 · aprobación de Gobierno de APIs" como chequeos
+# obligatorios, no entra a main una propuesta que no pasó el chequeo o que Gobierno no aprobó.
+#
+# Las reglas y las herramientas salen siempre de main (.base): un pull request no puede relajar lo que lo revisa.
+# ===========================================================================
+name: Pipeline del contrato
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  OASDIFF_VERSION: "1.33.0"
+
+jobs:
+  # =========================================================================
+  # ETAPA 1 · CHEQUEO AUTOMÁTICO. Los tres corren a la vez.
+  # =========================================================================
+
+  spectral:
+    name: "1 · contrato mínimo (Spectral)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reglas y herramientas (main)
+        run: git worktree add -q .base "origin/${{ github.base_ref }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix .base/.ci --no-audit --no-fund
+      - name: Contratos que cambia el pull request
+        id: cambios
+        run: echo "archivos=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'apis/*.yaml' 'apis/*.yml' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      - name: Spectral · reglas del contrato mínimo del banco (.spectral.yaml)
+        env:
+          ARCHIVOS: ${{ steps.cambios.outputs.archivos }}
+        run: |
+          # shellcheck disable=SC2086
+          node .base/.ci/scripts/verificar-contrato.js --solo spectral --base .base --reglas .base/.spectral.yaml $ARCHIVOS
+
+  oasdiff:
+    name: "1 · cambios que rompen (oasdiff)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Contratos aprobados y herramientas (main)
+        run: git worktree add -q .base "origin/${{ github.base_ref }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Herramientas (oasdiff)
+        run: |
+          npm ci --prefix .base/.ci --no-audit --no-fund
+          mkdir -p .herramientas
+          curl -fsSL "https://github.com/oasdiff/oasdiff/releases/download/v${OASDIFF_VERSION}/oasdiff_${OASDIFF_VERSION}_linux_amd64.tar.gz" | tar -xz -C .herramientas oasdiff
+      - name: Contratos que cambia el pull request
+        id: cambios
+        run: echo "archivos=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'apis/*.yaml' 'apis/*.yml' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      # Romper no es un error en sí: lo es romper sin subir la versión mayor
+      - name: oasdiff · propuesta contra la versión vigente (main)
+        env:
+          ARCHIVOS: ${{ steps.cambios.outputs.archivos }}
+        run: |
+          # shellcheck disable=SC2086
+          node .base/.ci/scripts/verificar-contrato.js --solo oasdiff --base .base --reglas .base/.spectral.yaml $ARCHIVOS
+
+  versionado:
+    name: "1 · regla de versionado"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Contratos aprobados y herramientas (main)
+        run: git worktree add -q .base "origin/${{ github.base_ref }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # La regla necesita saber si el cambio rompe: usa oasdiff, pero solo decide sobre la versión
+      - name: Herramientas
+        run: |
+          npm ci --prefix .base/.ci --no-audit --no-fund
+          mkdir -p .herramientas
+          curl -fsSL "https://github.com/oasdiff/oasdiff/releases/download/v${OASDIFF_VERSION}/oasdiff_${OASDIFF_VERSION}_linux_amd64.tar.gz" | tar -xz -C .herramientas oasdiff
+      - name: Contratos que cambia el pull request
+        id: cambios
+        run: echo "archivos=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'apis/*.yaml' 'apis/*.yml' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      - name: La versión sube, y sube la mayor si el cambio rompe
+        env:
+          ARCHIVOS: ${{ steps.cambios.outputs.archivos }}
+        run: |
+          # shellcheck disable=SC2086
+          node .base/.ci/scripts/verificar-contrato.js --solo versionado --base .base --reglas .base/.spectral.yaml $ARCHIVOS
+
+  # =========================================================================
+  # PUERTA · no mide nada: junta, informa en el PR y decide.
+  # =========================================================================
+
+  puerta:
+    name: "Puerta del contrato"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    needs: [spectral, oasdiff, versionado]
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Contratos aprobados y herramientas (main)
+        run: git worktree add -q .base "origin/${{ github.base_ref }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Herramientas
+        run: |
+          npm ci --prefix .base/.ci --no-audit --no-fund
+          mkdir -p .herramientas
+          curl -fsSL "https://github.com/oasdiff/oasdiff/releases/download/v${OASDIFF_VERSION}/oasdiff_${OASDIFF_VERSION}_linux_amd64.tar.gz" | tar -xz -C .herramientas oasdiff
+      - name: Contratos que cambia el pull request
+        id: cambios
+        run: echo "archivos=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'apis/*.yaml' 'apis/*.yml' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Reporte completo en el pull request
+        env:
+          ARCHIVOS: ${{ steps.cambios.outputs.archivos }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # shellcheck disable=SC2086
+          node .base/.ci/scripts/verificar-contrato.js --base .base --reglas .base/.spectral.yaml --reporte reporte.md $ARCHIVOS > /dev/null || true
+          node .base/.ci/scripts/comentar-pr.js reporte.md
+
+      - name: Decidir
+        run: |
+          {
+            echo "## Puerta del contrato"
+            echo ""
+            echo "| Gate | Resultado | Bloquea |"
+            echo "|---|---|---|"
+            echo "| Contrato mínimo (Spectral) | ${{ needs.spectral.result }} | sí |"
+            echo "| Cambios que rompen (oasdiff) | ${{ needs.oasdiff.result }} | sí |"
+            echo "| Regla de versionado | ${{ needs.versionado.result }} | sí |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ needs.spectral.result }}" = "success" ] \
+          && [ "${{ needs.oasdiff.result }}" = "success" ] \
+          && [ "${{ needs.versionado.result }}" = "success" ]; then
+            echo "Puerta abierta: la propuesta pasa a la revisión de Gobierno de APIs."
+            echo "**Puerta abierta:** la propuesta pasa a la revisión de Gobierno de APIs." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Puerta cerrada: al menos un chequeo no pasó."
+            echo "**Puerta cerrada:** corrige la propuesta y vuelve a hacer push." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+  # =========================================================================
+  # ETAPA 2 · GOBIERNO DE APIS
+  # El job espera a que un revisor del ambiente "gobierno-apis" apruebe (Review deployments).
+  # =========================================================================
+
+  aprobacion:
+    name: "2 · aprobación de Gobierno de APIs"
+    runs-on: ubuntu-latest
+    needs: puerta
+    environment: gobierno-apis
+    steps:
+      - name: Registra la aprobación
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          {
+            echo "## ✅ Aprobado por Gobierno de APIs"
+            echo
+            echo "Pull request #$PR: $TITULO. Ya se puede hacer merge: al entrar a main se etiqueta la versión y se publica su mock."
+          } >> "$GITHUB_STEP_SUMMARY"
