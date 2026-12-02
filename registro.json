@@ -203,6 +203,32 @@
       "rama": "1/merge",
       "evento": "pull_request",
       "fecha": "2026-12-01T22:23:02Z"
+    },
+    {
+      "componente": "conciliacion-api",
+      "rol": "consumer",
+      "api": "pagos-api",
+      "build": "008a01a",
+      "versionContrato": "2.0.0",
+      "resultado": "falla",
+      "detalle": {
+        "pasos": [
+          {
+            "nombre": "Prueba de contrato del consumer",
+            "estado": "failure"
+          }
+        ],
+        "motivos": [
+          "Prueba de contrato del consumer: falló"
+        ]
+      },
+      "repo": "demos-personales-heliam/conciliacion-api",
+      "commit": "008a01a2de17d3f3453de61cacc691b93c89df3e",
+      "enlace": "https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46793069573",
+      "actor": "heliam2",
+      "rama": "1/merge",
+      "evento": "pull_request",
+      "fecha": "2026-12-02T02:11:37Z"
     }
   ],
   "usos": [
