@@ -6,7 +6,7 @@ Lo escriben los pipelines (no se edita a mano). Lo lee el control antes de despl
 
 | Componente | Papel | Build | Contrato | Fecha | Ejecución |
 | --- | --- | --- | --- | --- | --- |
-| pagos-api | provider | 0b1958c | implementa pagos-api 2.0.0 | 2026-12-02T03:45:28Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46804811757) |
+| pagos-api | provider | 64fe90b | implementa pagos-api 2.0.0 | 2026-12-02T04:23:48Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46809479507) |
 | conciliacion-api | consumer | 5709432 | probó contra pagos-api 2.0.0 | 2026-12-02T04:22:12Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46809267169) |
 | portal-pagos | consumer | 3a8fde3 | probó contra pagos-api 2.0.0 | 2026-12-02T04:21:46Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46809242120) |
 
