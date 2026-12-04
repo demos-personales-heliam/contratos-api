@@ -1,3 +1,15 @@
+# ================================================================================================
+# PROPUESTA pagos-api 2.1.0 · rama propuesta/2.1.0-incompleta · NO PASA EL CONTRATO MÍNIMO
+#
+# Mismo cambio que la buena (campo opcional "canal"), pero con dos olvidos de documentación:
+#   Spectral   ❌ 2 errores del contrato mínimo del banco (.spectral.yaml)
+#                 1. ejemplos-en-cada-respuesta → la respuesta 422 de POST /pagos quedó sin ejemplo
+#                 2. campos-con-descripcion    → "canal" en el esquema Pago no tiene description
+#   oasdiff    ✅ ninguno rompe: quitar un ejemplo o una descripción no cambia la interfaz
+#   Versionado ✅ 2.0.0 → 2.1.0 es correcto para un cambio compatible
+#
+# Busca "❌" para ver cada error en el código.
+# ================================================================================================
 openapi: 3.0.3
 info:
   title: Pagos API
@@ -125,6 +137,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+                # ❌ ERROR 1 · Spectral, regla "ejemplos-en-cada-respuesta"
+                #    La respuesta 422 (fondos insuficientes) declara su esquema, pero no tiene "examples".
+                #    En 2.0.0 aquí venía el ejemplo "fondos_insuficientes" (codigo FONDOS_INSUFICIENTES).
+                #    Por qué importa: Microcks arma el mock con los ejemplos. Sin él, el mock de 2.1.0 no puede simular
+                #    "fondos insuficientes" y ningún consumer podría probar cómo maneja ese caso.
   /pagos/{id}:
     get:
       tags: [pagos]
@@ -196,6 +213,9 @@ components:
           type: string
           format: date-time
           description: Fecha y hora de creación, en UTC y formato ISO 8601.
+        # ❌ ERROR 2 · Spectral, regla "campos-con-descripcion"
+        #    El campo nuevo "canal" no tiene "description": nadie que lea el contrato sabe qué significa.
+        #    Compara con "canal" en CrearPago, más abajo, que sí la tiene.
         canal:
           type: string
           enum: [WEB, APP, SUCURSAL]
@@ -219,6 +239,7 @@ components:
           type: string
           description: Número de la cuenta que recibe (10 dígitos).
           pattern: '^\d{10}$'
+        # ✅ Aquí sí: el mismo campo en CrearPago tiene description. La falla es solo la de Pago.
         canal:
           type: string
           description: Canal por el que se origina el pago. Opcional.
