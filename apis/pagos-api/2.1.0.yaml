@@ -1,6 +1,17 @@
+# ================================================================================================
+# PROPUESTA pagos-api 2.1.0 · rama propuesta/2.1.0 · LA QUE PASA
+#
+# Cambio respecto de 2.0.0: se agrega el campo opcional "canal" en Pago y CrearPago.
+#   Spectral   ✅ contrato mínimo: el campo nuevo tiene descripción y cada respuesta tiene ejemplo
+#   oasdiff    ✅ 4 cambios, ninguno rompe: agregar un campo OPCIONAL no afecta a quien usa 2.0.0
+#   Versionado ✅ cambio compatible → sube la versión menor (2.0.0 → 2.1.0)
+#
+# Busca "✅" para ver cada parte del cambio. Comparar con propuesta/2.1.0-incompleta y propuesta/2.1.0-rompe.
+# ================================================================================================
 openapi: 3.0.3
 info:
   title: Pagos API
+  # ✅ VERSIONADO: el cambio no rompe, así que sube la menor: 2.0.0 → 2.1.0
   version: 2.1.0
   description: >-
     API de pagos del banco (demo de contract testing).
@@ -162,6 +173,7 @@ paths:
                     moneda: CLP
                     estado: APROBADO
                     creadoEn: '2026-10-01T12:30:00Z'
+                    # ✅ El ejemplo muestra el campo nuevo: el mock de Microcks lo devolverá a los consumers que prueben contra 2.1.0
                     canal: WEB
         '404':
           description: No existe un pago con ese identificador.
@@ -201,6 +213,8 @@ components:
           type: string
           format: date-time
           description: Fecha y hora de creación, en UTC y formato ISO 8601.
+        # ✅ CAMPO NUEVO "canal" en Pago: tiene descripción (regla campos-con-descripcion) y NO está en "required":
+        #    es opcional. Un consumer de 2.0.0 que no lo conoce, simplemente lo ignora → oasdiff: no rompe
         canal:
           type: string
           description: Canal por el que se originó el pago. Opcional; puede no venir en pagos antiguos.
@@ -225,6 +239,8 @@ components:
           type: string
           description: Número de la cuenta que recibe (10 dígitos).
           pattern: '^\d{10}$'
+        # ✅ CAMPO NUEVO "canal" en CrearPago: también opcional y con descripción.
+        #    Un cliente de 2.0.0 que no lo envía sigue creando pagos igual → no rompe
         canal:
           type: string
           description: Canal por el que se origina el pago. Opcional.
