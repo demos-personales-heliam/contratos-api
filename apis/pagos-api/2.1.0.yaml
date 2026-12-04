@@ -1,6 +1,21 @@
+# ================================================================================================
+# PROPUESTA pagos-api 2.1.0 · rama propuesta/2.1.0-rompe · ROMPE Y LO DECLARA COMO MENOR
+#
+# Cambio respecto de 2.0.0: "monto" pasa a llamarse "importe" (y se agrega "canal", opcional).
+#   Spectral   ✅ está bien escrita: descripciones y ejemplos completos
+#   oasdiff    ❌ 3 cambios rompen: se quitó la propiedad requerida "monto" del esquema Pago, que devuelven
+#                 GET /pagos, POST /pagos y GET /pagos/{id}. Para oasdiff renombrar = quitar monto + agregar importe
+#   Versionado ❌ un cambio que rompe obliga a subir la MAYOR: debería ser 3.0.0, no 2.1.0
+#
+# Quién se rompe: portal-pagos y conciliacion-api leen "monto". Con 2.1.0, un consumer que se actualiza
+# "porque es menor" quedaría leyendo un campo que ya no existe. Con 3.0.0, los de 2.x siguen en su versión.
+#
+# Busca "❌" para ver cada error en el código.
+# ================================================================================================
 openapi: 3.0.3
 info:
   title: Pagos API
+  # ❌ ERROR · regla de versionado: con un cambio que rompe, la versión tiene que ser 3.0.0
   version: 2.1.0
   description: >-
     API de pagos del banco (demo de contract testing).
@@ -43,6 +58,8 @@ paths:
                 aprobados:
                   value:
                     - id: pag-001
+                      # ℹ️  Los ejemplos se cambiaron a "importe" para que el contrato sea coherente consigo mismo.
+                      #    No son el error: el error está en el esquema Pago (más abajo).
                       importe: 150000
                       moneda: CLP
                       estado: APROBADO
@@ -179,11 +196,15 @@ components:
     Pago:
       type: object
       description: Un pago entre dos cuentas.
+      # ❌ ERROR · oasdiff: "monto" ya no está en required (en 2.0.0: [id, monto, moneda, estado, creadoEn]).
+      #    Quien usa 2.0.0 espera recibir siempre "monto" → cambio que rompe.
       required: [id, importe, moneda, estado, creadoEn]
       properties:
         id:
           type: string
           description: Identificador del pago.
+        # ❌ ERROR · oasdiff: la propiedad "monto" se renombró a "importe".
+        #    Es UN cambio en el código, pero rompe 3 respuestas: todas las que devuelven un Pago.
         importe:
           type: number
           description: Importe del pago en la moneda indicada. Número, no texto. Siempre mayor que cero.
