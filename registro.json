@@ -799,6 +799,45 @@
       "rama": "1/merge",
       "evento": "pull_request",
       "fecha": "2026-12-04T05:20:19Z"
+    },
+    {
+      "componente": "pagos-api",
+      "rol": "provider",
+      "api": "pagos-api",
+      "build": "ee22dd3",
+      "versionContrato": "2.0.0",
+      "resultado": "falla",
+      "detalle": {
+        "pasos": [
+          {
+            "nombre": "Pruebas unitarias",
+            "estado": "success"
+          },
+          {
+            "nombre": "Pruebas de componente",
+            "estado": "success"
+          },
+          {
+            "nombre": "Verificación del provider",
+            "estado": "failure"
+          }
+        ],
+        "cobertura": {
+          "porcentaje": 100,
+          "faltantes": []
+        },
+        "cumplimientoMicrocks": "no ejecutada",
+        "motivos": [
+          "Verificación del provider: falló"
+        ]
+      },
+      "repo": "demos-personales-heliam/pagos-api",
+      "commit": "ee22dd3cee18fc86fdaefadebe4000e23f6ba7bd",
+      "enlace": "https://github.com/demos-personales-heliam/pagos-api/actions/runs/47274092833",
+      "actor": "heliam2",
+      "rama": "1/merge",
+      "evento": "pull_request",
+      "fecha": "2026-12-04T05:31:21Z"
     }
   ],
   "usos": [
