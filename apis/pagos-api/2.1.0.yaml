@@ -6,7 +6,7 @@
 #                 1. ejemplos-en-cada-respuesta → la respuesta 422 de POST /pagos quedó sin ejemplo
 #                 2. campos-con-descripcion    → "canal" en el esquema Pago no tiene description
 #   oasdiff    ✅ ninguno rompe: quitar un ejemplo o una descripción no cambia la interfaz
-#   Versionado ✅ 2.0.0 → 2.1.0 es correcto para un cambio compatible
+#   Versionado ✅ 2.0.0 → 2.1.0 es correcto para un cambio compatible.
 #
 # Busca "❌" para ver cada error en el código.
 # ================================================================================================
