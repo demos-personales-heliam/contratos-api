@@ -84,6 +84,7 @@ _Sin registros._
 
 |  | Componente | Build | Ambiente | Resultado | Fecha | Ejecución |
 | --- | --- | --- | --- | --- | --- | --- |
+| ✅ | portal-pagos | 1e9c214 | qa | puede | 2026-12-07T20:44:42Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/47914849925) |
 | ✅ | conciliacion-api | f924f6c | qa | puede | 2026-12-07T20:44:23Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/47914677987) |
 | ✅ | pagos-api | 1280d62 | qa | puede | 2026-12-04T04:44:29Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/47268667387) |
 | ✅ | conciliacion-api | f88708b | qa | puede | 2026-12-04T04:42:43Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/47268462316) |
@@ -98,5 +99,4 @@ _Sin registros._
 | ✅ | portal-pagos | 7805c7f | qa | puede | 2026-12-01T21:45:28Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46751973704) |
 | ✅ | portal-pagos | febb217 | qa | puede | 2026-12-01T21:36:04Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46750439190) |
 | ✅ | conciliacion-api | d73f2a8 | qa | puede | 2026-12-01T21:28:01Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/46748829294) |
-| ✅ | pagos-api | 3067a0e | qa | puede | 2026-12-01T21:21:22Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46747322979) |
 
