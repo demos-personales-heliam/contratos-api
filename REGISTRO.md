@@ -45,6 +45,7 @@ _Sin registros._
 
 |  | Componente | Papel | Build | Contrato | Motivo | Fecha | Ejecución |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| ❌ | conciliacion-api | consumer | 56fd5e9 | pagos-api 2.0.0 | Pruebas unitarias: falló; Pruebas de componente: no corrió; Prueba de contrato del consumer: no corrió | 2026-12-07T21:08:29Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/47919330882) |
 | ❌ | portal-pagos | consumer | facece4 | pagos-api 2.0.0 | Prueba de contrato del consumer: falló | 2026-12-07T21:02:08Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/47917933670) |
 | ✅ | portal-pagos | consumer | 1e9c214 | pagos-api 2.0.0 |  | 2026-12-07T20:44:13Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/47914433437) |
 | ✅ | conciliacion-api | consumer | f924f6c | pagos-api 2.0.0 |  | 2026-12-07T20:43:15Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/47914422025) |
@@ -59,7 +60,6 @@ _Sin registros._
 | ✅ | conciliacion-api | consumer | f88708b | pagos-api 2.0.0 |  | 2026-12-04T04:41:44Z | [ver](https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/47268247960) |
 | ✅ | pagos-api | provider | 64fe90b | pagos-api 2.0.0 |  | 2026-12-02T04:23:06Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46809064400) |
 | ❌ | pagos-api | provider | 51891ea | pagos-api 2.0.0 | Verificación del provider: falló | 2026-12-02T04:22:53Z | [ver](https://github.com/demos-personales-heliam/pagos-api/actions/runs/46809101451) |
-| ❌ | portal-pagos | consumer | 7e2f2d2 | pagos-api 2.0.0 | Prueba de contrato del consumer: falló | 2026-12-02T04:22:09Z | [ver](https://github.com/demos-personales-heliam/portal-pagos/actions/runs/46809127394) |
 
 ## Últimas pruebas de integración
 
