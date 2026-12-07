@@ -1420,6 +1420,31 @@
       "rama": "main",
       "evento": "push",
       "fecha": "2026-12-07T20:44:15Z"
+    },
+    {
+      "consumidor": "conciliacion-api",
+      "api": "pagos-api",
+      "build": "f63c010",
+      "versionContrato": "2.0.0",
+      "operaciones": [
+        "obtenerPago",
+        "listarPagos"
+      ],
+      "campos": {
+        "Pago": [
+          "id",
+          "monto",
+          "moneda",
+          "estado"
+        ]
+      },
+      "repo": "demos-personales-heliam/conciliacion-api",
+      "commit": "f63c0100745d4780c89a3a573aca7c7908543a44",
+      "enlace": "https://github.com/demos-personales-heliam/conciliacion-api/actions/runs/47921639958",
+      "actor": "heliam2",
+      "rama": "2/merge",
+      "evento": "pull_request",
+      "fecha": "2026-12-07T21:21:23Z"
     }
   ],
   "integraciones": [
