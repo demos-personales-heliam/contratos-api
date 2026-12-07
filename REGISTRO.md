@@ -41,6 +41,7 @@ _Sin registros._
 | conciliacion-api | f924f6c | pagos-api 2.0.0 | obtenerPago, listarPagos | 2026-12-07T20:43:16Z |
 | portal-pagos | 1e9c214 | pagos-api 2.0.0 | obtenerPago, listarPagos, crearPago | 2026-12-07T20:44:15Z |
 | conciliacion-api | f63c010 | pagos-api 2.0.0 | obtenerPago, listarPagos | 2026-12-07T21:21:23Z |
+| conciliacion-api | f4f88e8 | pagos-api 2.0.0 | obtenerPago, listarPagos | 2026-12-07T21:26:11Z |
 
 ## Últimas verificaciones
 
