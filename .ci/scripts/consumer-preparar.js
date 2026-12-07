@@ -2,11 +2,15 @@
 // Consumer · antes de su prueba de contrato:
 //   1. Lee contrato.json: qué API usa, qué versión del contrato fijó, qué operaciones y campos usa
 //   2. Exige que esa versión esté aprobada y que lo declarado exista en ella
-//   3. Asegura en Microcks el mock de esa versión y deja su URL como salida del paso (mock_url)
-// Uso: node consumer-preparar.js [--sin-microcks]
+//   3. Asegura el mock de esa versión y deja su URL como salida del paso (mock_url). El motor del mock se elige con
+//      la variable CT_MOCK (o --motor):
+//        microcks (por defecto) · Microcks importa el contrato y arma el mock desde sus ejemplos
+//        wiremock               · WireMock standalone, con mappings generados desde los mismos ejemplos (lib/wiremock.js)
+// Uso: node consumer-preparar.js [--sin-microcks] [--motor microcks|wiremock]
 const fs = require('fs');
 const contrato = require('./lib/contrato');
 const microcks = require('./lib/microcks');
+const wiremock = require('./lib/wiremock');
 const {
   leerArgs, config, buildId, titulo, paso, ok, falla, info, tablaMd, resumen, salidaPaso, correr,
 } = require('./lib/util');
@@ -57,22 +61,35 @@ correr(async () => {
   }
   ok('Todo lo declarado existe en el contrato');
 
-  let url = '(sin Microcks)';
+  const motor = String(args.motor || process.env.CT_MOCK || 'microcks').toLowerCase();
+  if (!['microcks', 'wiremock'].includes(motor)) throw new Error(`Motor de mock desconocido: ${motor} (microcks o wiremock)`);
+  const nombreMotor = motor === 'wiremock' ? 'WireMock' : 'Microcks';
+  let url = '(sin mock)';
   if (!args['sin-microcks']) {
-    paso('Automático', 'Microcks', `Mock de contrato de ${api} ${versionContrato}`);
-    await microcks.esperarListo(cfg.microcksUrl);
-    const mock = await microcks.publicar(cfg.microcksUrl, archivo);
-    url = mock.url;
-    ok(`Mock: ${url} (${mock.operaciones.length} operaciones)`);
+    paso('Automático', nombreMotor, `Mock de contrato de ${api} ${versionContrato}`);
+    if (motor === 'wiremock') {
+      const wiremockUrl = args.wiremock || process.env.WIREMOCK_URL || 'http://localhost:8686';
+      await wiremock.esperarListo(wiremockUrl);
+      const mock = await wiremock.publicar(wiremockUrl, archivo, api, versionContrato);
+      url = mock.url;
+      ok(`Mock: ${url} (${mock.mappings} mappings generados desde los ejemplos del contrato, en ${mock.archivo})`);
+      mock.omitidos.forEach((o) => info(`Sin mapping: ${o}`));
+    } else {
+      await microcks.esperarListo(cfg.microcksUrl);
+      const mock = await microcks.publicar(cfg.microcksUrl, archivo);
+      url = mock.url;
+      ok(`Mock: ${url} (${mock.operaciones.length} operaciones)`);
+    }
   }
   salidaPaso('mock_url', url);
+  salidaPaso('motor', motor);
   resumen([
     `## ${consumidor} · build ${build} prueba contra ${api} ${versionContrato}`,
     tablaMd([
       ['Versión fijada (contrato.json)', `${api} ${versionContrato}`],
       ['Operaciones que usa', (decl.operaciones || []).join(', ')],
       ['Campos que lee', Object.entries(decl.campos || {}).map(([e, c]) => `${e}: ${c.join(', ')}`).join(' · ')],
-      ['Mock de contrato (Microcks)', url],
+      [`Mock de contrato (${nombreMotor})`, url],
     ], ['Dato', 'Valor']),
   ].join('\n\n'));
   return 0;
