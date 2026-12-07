@@ -1524,6 +1524,41 @@
       "rama": "main",
       "evento": "push",
       "fecha": "2026-12-07T21:26:11Z"
+    },
+    {
+      "consumidor": "portal-pagos",
+      "api": "pagos-api",
+      "build": "640b3e9",
+      "versionContrato": "2.0.0",
+      "operaciones": [
+        "obtenerPago",
+        "listarPagos",
+        "crearPago"
+      ],
+      "campos": {
+        "Pago": [
+          "id",
+          "monto",
+          "moneda",
+          "estado"
+        ],
+        "CrearPago": [
+          "monto",
+          "moneda",
+          "cuentaOrigen",
+          "cuentaDestino"
+        ],
+        "Error": [
+          "codigo"
+        ]
+      },
+      "repo": "demos-personales-heliam/portal-pagos",
+      "commit": "640b3e987729f3b729f537692cc4a4248865dd8c",
+      "enlace": "https://github.com/demos-personales-heliam/portal-pagos/actions/runs/47927554584",
+      "actor": "heliam2",
+      "rama": "3/merge",
+      "evento": "pull_request",
+      "fecha": "2026-12-07T21:52:34Z"
     }
   ],
   "integraciones": [
