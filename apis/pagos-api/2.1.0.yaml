@@ -4,7 +4,7 @@
 # Cambio respecto de 2.0.0: se agrega el campo opcional "canal" en Pago y CrearPago.
 #   Spectral   ✅ contrato mínimo: el campo nuevo tiene descripción y cada respuesta tiene ejemplo
 #   oasdiff    ✅ 4 cambios, ninguno rompe: agregar un campo OPCIONAL no afecta a quien usa 2.0.0
-#   Versionado ✅ cambio compatible → sube la versión menor (2.0.0 → 2.1.0).
+#   Versionado ✅ cambio compatible → sube la versión menor (2.0.0 → 2.1.0)..
 #
 # Busca "✅" para ver cada parte del cambio. Comparar con propuesta/2.1.0-incompleta y propuesta/2.1.0-rompe.
 # ================================================================================================
