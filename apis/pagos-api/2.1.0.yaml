@@ -8,7 +8,7 @@
 #   oasdiff    ✅ ninguno rompe: quitar un ejemplo o una descripción no cambia la interfaz
 #   Versionado ✅ 2.0.0 → 2.1.0 es correcto para un cambio compatible.
 #
-# Busca "❌" para ver cada error en el código.
+# Busca "❌" para ver cada error en el código..
 # ================================================================================================
 openapi: 3.0.3
 info:
