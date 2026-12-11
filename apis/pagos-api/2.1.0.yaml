@@ -10,7 +10,7 @@
 # Quién se rompe: portal-pagos y conciliacion-api leen "monto". Con 2.1.0, un consumer que se actualiza
 # "porque es menor" quedaría leyendo un campo que ya no existe. Con 3.0.0, los de 2.x siguen en su versión.
 #
-# Busca "❌" para ver cada error en el código..
+# Busca "❌" para ver cada error en el código...
 # ================================================================================================
 openapi: 3.0.3
 info:
